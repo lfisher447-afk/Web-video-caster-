@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Eclipse Jetty Advanced Command Center - Real-time JMX Telemetry & Management with Material Design 4">
+    <meta name="theme-color" content="#6200EE">
+    <title>Eclipse Jetty Command Center - Material 4 Edition</title>
+    
+    <!-- Material Design 3 Web Components Library -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz@24&display=swap" rel="stylesheet">
+    
+    <!-- Material Design Components -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@material/web@0.56.0/all.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Core Stylesheets -->
+    <link rel="stylesheet" href="css/material-design-foundation.css">
+    <link rel="stylesheet" href="css/material-components.css">
+    <link rel="stylesheet" href="css/material-buttons.css">
+    <link rel="stylesheet" href="css/material-cards.css">
+    <link rel="stylesheet" href="css/material-navigation.css">
+    <link rel="stylesheet" href="css/material-typography.css">
+    <link rel="stylesheet" href="css/material-forms.css">
+    <link rel="stylesheet" href="css/material-dialogs.css">
+    <link rel="stylesheet" href="css/material-notifications.css">
+    <link rel="stylesheet" href="css/theme-system.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive-layout.css">
+    <link rel="stylesheet" href="css/dashboard-grid.css">
+    <link rel="stylesheet" href="css/security-ui.css">
+    <link rel="stylesheet" href="css/cast-controls.css">
+    <link rel="stylesheet" href="css/glassmorphism.css">
+    <link rel="stylesheet" href="css/dark-mode-advanced.css">
+</head>
+<body>
+    <div id="app" class="material-theme app-wrapper">
+        <!-- Top App Bar with Material Design -->
+        <header class="mdc-top-app-bar mdc-top-app-bar--fixed app-header">
+            <div class="mdc-top-app-bar__row">
+                <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-start">
+                    <button class="mdc-icon-button mdc-top-app-bar__navigation-icon" id="menuBtn" aria-label="Menu">
+                        <span class="mdc-icon-button__ripple"></span>
+                        <i class="material-symbols-outlined">menu</i>
+                    </button>
+                    <span class="mdc-top-app-bar__title">Eclipse Jetty Command Center</span>
+                </section>
+
+                <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-end" role="toolbar">
+                    <!-- Search Bar -->
+                    <div class="search-container">
+                        <input type="text" id="globalSearch" class="material-search-input" placeholder="Search (Cmd+K)" aria-label="Search">
+                        <i class="material-symbols-outlined">search</i>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="mdc-icon-button" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="mdc-icon-button__ripple"></span>
+                        <i class="material-symbols-outlined">light_mode</i>
+                    </button>
+
+                    <!-- Notifications -->
+                    <button class="mdc-icon-button notification-btn" id="notificationBtn" aria-label="Notifications">
+                        <span class="mdc-icon-button__ripple"></span>
+                        <i class="material-symbols-outlined">notifications</i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="mdc-menu-surface--anchor user-menu-anchor">
+                        <button class="mdc-icon-button user-menu-btn" id="userMenuBtn" aria-label="User menu">
+                            <span class="mdc-icon-button__ripple"></span>
+                            <div class="user-avatar">JC</div>
+                        </button>
+                        <div class="mdc-menu mdc-menu-surface user-dropdown-menu" id="userDropdown">
+                            <ul class="mdc-list" role="menu">
+                                <li class="mdc-list-item" role="menuitem">
+                                    <span class="mdc-list-item__text">Profile</span>
+                                </li>
+                                <li class="mdc-list-item" role="menuitem">
+                                    <span class="mdc-list-item__text">Settings</span>
+                                </li>
+                                <li class="mdc-list-item" role="menuitem">
+                                    <span class="mdc-list-item__text">Preferences</span>
+                                </li>
+                                <li class="mdc-list-divider" role="separator"></li>
+                                <li class="mdc-list-item" role="menuitem">
+                                    <span class="mdc-list-item__text">Logout</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </header>
+
+        <!-- Navigation Drawer -->
+        <aside class="mdc-drawer mdc-drawer--modal" id="drawer">
+            <div class="mdc-drawer__content">
+                <div class="drawer-header">
+                    <div class="drawer-logo">
+                        <i class="fas fa-bolt logo-icon"></i>
+                        <h2 class="drawer-title">Jetty CC</h2>
+                        <span class="version-badge">v10.x</span>
+                    </div>
+                </div>
+
+                <nav class="mdc-list drawer-nav">
+                    <!-- Dashboard Section -->
+                    <h3 class="mdc-list-group__subheader">Dashboard</h3>
+                    <a class="mdc-list-item" href="#dashboard" data-section="dashboard" aria-current="page">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">dashboard</i>
+                        <span class="mdc-list-item__text">Dashboard</span>
+                    </a>
+                    <a class="mdc-list-item" href="#metrics" data-section="metrics">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">speed</i>
+                        <span class="mdc-list-item__text">Metrics</span>
+                    </a>
+                    <a class="mdc-list-item" href="#performance" data-section="performance">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">trending_up</i>
+                        <span class="mdc-list-item__text">Performance</span>
+                    </a>
+                    <a class="mdc-list-item" href="#analytics" data-section="analytics">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">analytics</i>
+                        <span class="mdc-list-item__text">Analytics</span>
+                    </a>
+
+                    <hr class="mdc-list-divider">
+
+                    <!-- Management Section -->
+                    <h3 class="mdc-list-group__subheader">Management</h3>
+                    <a class="mdc-list-item" href="#threads" data-section="threads">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">memory</i>
+                        <span class="mdc-list-item__text">Threads</span>
+                    </a>
+                    <a class="mdc-list-item" href="#connections" data-section="connections">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">hub</i>
+                        <span class="mdc-list-item__text">Connections</span>
+                    </a>
+                    <a class="mdc-list-item" href="#memory" data-section="memory">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">data_usage</i>
+                        <span class="mdc-list-item__text">Memory</span>
+                    </a>
+                    <a class="mdc-list-item" href="#buffers" data-section="buffers">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">storage</i>
+                        <span class="mdc-list-item__text">Buffers</span>
+                    </a>
+
+                    <hr class="mdc-list-divider">
+
+                    <!-- Security Section -->
+                    <h3 class="mdc-list-group__subheader">Security</h3>
+                    <a class="mdc-list-item" href="#security" data-section="security">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">security</i>
+                        <span class="mdc-list-item__text">Security</span>
+                    </a>
+                    <a class="mdc-list-item" href="#ssl" data-section="ssl">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">lock</i>
+                        <span class="mdc-list-item__text">SSL/TLS</span>
+                    </a>
+                    <a class="mdc-list-item" href="#access" data-section="access">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">verified_user</i>
+                        <span class="mdc-list-item__text">Access Control</span>
+                    </a>
+                    <a class="mdc-list-item" href="#firewall" data-section="firewall">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">security_update_good</i>
+                        <span class="mdc-list-item__text">Firewall</span>
+                    </a>
+
+                    <hr class="mdc-list-divider">
+
+                    <!-- Streaming Section -->
+                    <h3 class="mdc-list-group__subheader">Streaming</h3>
+                    <a class="mdc-list-item" href="#casting" data-section="casting">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">cast_connected</i>
+                        <span class="mdc-list-item__text">Casting</span>
+                    </a>
+                    <a class="mdc-list-item" href="#streaming" data-section="streaming">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">videocam</i>
+                        <span class="mdc-list-item__text">Streaming</span>
+                    </a>
+                    <a class="mdc-list-item" href="#websocket" data-section="websocket">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">cloud_sync</i>
+                        <span class="mdc-list-item__text">WebSocket</span>
+                    </a>
+
+                    <hr class="mdc-list-divider">
+
+                    <!-- Advanced Section -->
+                    <h3 class="mdc-list-group__subheader">Advanced</h3>
+                    <a class="mdc-list-item" href="#jmx" data-section="jmx">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">settings</i>
+                        <span class="mdc-list-item__text">JMX Management</span>
+                    </a>
+                    <a class="mdc-list-item" href="#cluster" data-section="cluster">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">cluster</i>
+                        <span class="mdc-list-item__text">Cluster</span>
+                    </a>
+                    <a class="mdc-list-item" href="#logs" data-section="logs">
+                        <i class="material-symbols-outlined mdc-list-item__graphic">description</i>
+                        <span class="mdc-list-item__text">Logs</span>
+                    </a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="app-main-content">
+            <div class="mdc-top-app-bar--fixed-adjust content-wrapper">
+                <!-- Notification Bar -->
+                <div class="notification-toast-container" id="toastContainer"></div>
+
+                <!-- Breadcrumb Navigation -->
+                <nav class="material-breadcrumb" aria-label="breadcrumb">
+                    <ol class="mdc-list mdc-list--dense breadcrumb-list">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active" id="breadcrumb-active">Dashboard</li>
+                    </ol>
+                </nav>
+
+                <!-- Dashboard Section -->
+                <section class="content-section active" id="dashboard">
+                    <div class="section-header">
+                        <h1 class="mdc-typography--headline4">Dashboard</h1>
+                        <p class="mdc-typography--body2">Real-time system metrics and status overview</p>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Status Cards -->
+                        <div class="mdc-card material-stat-card">
+                            <div class="mdc-card__content">
+                                <div class="stat-icon cpu-icon"><i class="material-symbols-outlined">microchip</i></div>
+                                <div class="stat-info">
+                                    <h3 class="mdc-typography--headline6">CPU Usage</h3>
+                                    <p class="mdc-typography--body2 stat-value">45.8%</p>
+                                    <p class="mdc-typography--caption stat-trend">↓ 2.3% from last hour</p>
+                                </div>
+                            </div>
+                            <div class="mdc-card__actions">
+                                <button class="mdc-button mdc-card__action-button">View</button>
+                            </div>
+                        </div>
+
+                        <!-- Memory Card -->
+                        <div class="mdc-card material-stat-card">
+                            <div class="mdc-card__content">
+                                <div class="stat-icon memory-icon"><i class="material-symbols-outlined">memory</i></div>
+                                <div class="stat-info">
+                                    <h3 class="mdc-typography--headline6">Memory Usage</h3>
+                                    <p class="mdc-typography--body2 stat-value">8.2 GB / 16 GB</p>
+                                    <p class="mdc-typography--caption stat-trend">↑ 1.1 GB from startup</p>
+                                </div>
+                            </div>
+                            <div class="mdc-card__actions">
+                                <button class="mdc-button mdc-card__action-button">View</button>
+                            </div>
+                        </div>
+
+                        <!-- Connections Card -->
+                        <div class="mdc-card material-stat-card">
+                            <div class="mdc-card__content">
+                                <div class="stat-icon connection-icon"><i class="material-symbols-outlined">hub</i></div>
+                                <div class="stat-info">
+                                    <h3 class="mdc-typography--headline6">Active Connections</h3>
+                                    <p class="mdc-typography--body2 stat-value">1,247</p>
+                                    <p class="mdc-typography--caption stat-trend">↑ 128 new connections</p>
+                                </div>
+                            </div>
+                            <div class="mdc-card__actions">
+                                <button class="mdc-button mdc-card__action-button">View</button>
+                            </div>
+                        </div>
+
+                        <!-- Threads Card -->
+                        <div class="mdc-card material-stat-card">
+                            <div class="mdc-card__content">
+                                <div class="stat-icon thread-icon"><i class="material-symbols-outlined">settings_ethernet</i></div>
+                                <div class="stat-info">
+                                    <h3 class="mdc-typography--headline6">Active Threads</h3>
+                                    <p class="mdc-typography--body2 stat-value">412 / 512</p>
+                                    <p class="mdc-typography--caption stat-trend">↓ 45 from peak</p>
+                                </div>
+                            </div>
+                            <div class="mdc-card__actions">
+                                <button class="mdc-button mdc-card__action-button">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-section">
+                        <div class="mdc-card">
+                            <div class="mdc-card__content">
+                                <h2 class="mdc-typography--headline6">System Performance Over Time</h2>
+                                <div id="performanceChart" class="chart-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="mdc-card">
+                            <div class="mdc-card__content">
+                                <h2 class="mdc-typography--headline6">Connection Distribution</h2>
+                                <div id="connectionChart" class="chart-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Metrics Section -->
+                <section class="content-section" id="metrics">
+                    <div class="section-header">
+                        <h1 class="mdc-typography--headline4">Metrics</h1>
+                        <p class="mdc-typography--body2">Detailed performance metrics and statistics</p>
+                    </div>
+                    <div class="metrics-container" id="metricsContainer"></div>
+                </section>
+
+                <!-- Performance Section -->
+                <section class="content-section" id="performance">
+                    <div class="section-header">
+                        <h1 class="mdc-typography--headline4">Performance Analysis</h1>
+                        <p class="mdc-typography--body2">In-depth performance metrics and optimization insights</p>
+                    </div>
+                    <div class="performance-container" id="performanceContainer"></div>
+                </section>
+
+                <!-- Casting Section -->
+                <section class="content-section" id="casting">
+                    <div class="section-header">
+                        <h1 class="mdc-typography--headline4">Casting & Streaming</h1>
+                        <p class="mdc-typography--body2">Manage connected devices and streaming sessions</p>
+                    </div>
+                    <div class="casting-container" id="castingContainer"></div>
+                </section>
+
+                <!-- Security Section -->
+                <section class="content-section" id="security">
+                    <div class="section-header">
+                        <h1 class="mdc-typography--headline4">Security</h1>
+                        <p class="mdc-typography--body2">Security monitoring and firewall controls</p>
+                    </div>
+                    <div class="security-container" id="securityContainer"></div>
+                </section>
+
+                <!-- Logs Section -->
+                <section class="content-section" id="logs">
+                    <div class="section-header">
+                        <h1 class="mdc-typography--headline4">System Logs</h1>
+                        <p class="mdc-typography--body2">Real-time log viewer and analysis</p>
+                    </div>
+                    <div class="logs-container" id="logsContainer"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Overlays -->
+    <div class="mdc-drawer-scrim" id="drawerScrim"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@material/web@0.56.0/all.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/material-init.js"></script>
+    <script src="js/core-app.js"></script>
+    <script src="js/theme-system.js"></script>
+    <script src="js/material-components-manager.js"></script>
+    <script src="js/feature-engine.js"></script>
+    <script src="js/dashboard-renderer.js"></script>
+    <script src="js/analytics-engine.js"></script>
+    <script src="assets/wss.js"></script>
+    <script src="assets/ibfunctions.js"></script>
+</body>
+</html>
